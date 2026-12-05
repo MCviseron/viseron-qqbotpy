@@ -11,6 +11,29 @@
 
 - 暂无。
 
+## [0.4.6] - 2026-12-05
+
+### Added
+
+- 事件模型补齐接收侧字段（依据官方「消息类型」总览页与 GROUP_MESSAGE_CREATE /
+  C2C_MESSAGE_CREATE 事件页）：
+  - `GroupMessage` / `C2CMessage` 新增 `message_type`、`message_scene`、`ark_data`、`msg_elements`；
+  - `message_type`：0 文本 / 3 结构化卡片 / 101 并行消息 / 102 聊天记录 / 103 引用消息。
+- 新增 `tests/test_message_content.py`（5 个）：文本 / 卡片 / 引用 / 缺失字段默认值。
+- 新增审计脚本 `reports/tools/audit_endpoints.py`：把官方 48 个 server 接口页与
+  `api.py` 的路由做归一化比对（路径参数统一成 `*`），输出尚未封装的接口。
+
+### Changed
+
+- `docs/03-事件监听.md` 的 GroupMessage / C2CMessage 字段表补齐上述字段，
+  并新增「message_type 速查」表。
+- `docs/04-功能指南.md` 新增 3.12「接收侧：结构化卡片与引用消息」，说明按 `message_type`
+  选择字段、附件走 `attachments`、`message_scene.ext` 的用途。
+
+### Notes
+
+- 本轮官方零变更（变更记录最新仍是 20261127），以上全部来自文档自检。
+
 ## [0.4.5] - 2026-11-28
 
 ### Added

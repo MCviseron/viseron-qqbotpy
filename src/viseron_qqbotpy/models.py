@@ -171,6 +171,10 @@ class GroupMessage:
     content: Optional[str] = None
     author: Optional[User] = None
     member_nickname: Optional[str] = None
+    message_type: Optional[int] = None
+    message_scene: Optional[Dict[str, Any]] = None
+    ark_data: Optional[Dict[str, Any]] = None
+    msg_elements: List[Dict[str, Any]] = field(default_factory=list)
     mentions: List[User] = field(default_factory=list)
     attachments: List[Dict[str, Any]] = field(default_factory=list)
     message_reference: Optional[Dict[str, Any]] = None
@@ -192,6 +196,10 @@ class GroupMessage:
             content=data.get("content"),
             author=author,
             member_nickname=data.get("member_nickname") or (author.member_nickname if author else None),
+            message_type=data.get("message_type"),
+            message_scene=data.get("message_scene"),
+            ark_data=data.get("ark_data"),
+            msg_elements=list(data.get("msg_elements") or []),
             mentions=mentions,
             attachments=list(data.get("attachments") or []),
             message_reference=data.get("message_reference"),
@@ -213,6 +221,10 @@ class C2CMessage:
     id: Optional[str] = None
     content: Optional[str] = None
     author: Optional[User] = None
+    message_type: Optional[int] = None
+    message_scene: Optional[Dict[str, Any]] = None
+    ark_data: Optional[Dict[str, Any]] = None
+    msg_elements: List[Dict[str, Any]] = field(default_factory=list)
     attachments: List[Dict[str, Any]] = field(default_factory=list)
     message_reference: Optional[Dict[str, Any]] = None
     msg_seq: Optional[int] = None
@@ -228,6 +240,10 @@ class C2CMessage:
             id=_str(data.get("id")),
             content=data.get("content"),
             author=User.from_payload(data.get("author")),
+            message_type=data.get("message_type"),
+            message_scene=data.get("message_scene"),
+            ark_data=data.get("ark_data"),
+            msg_elements=list(data.get("msg_elements") or []),
             attachments=list(data.get("attachments") or []),
             message_reference=data.get("message_reference"),
             msg_seq=data.get("msg_seq"),
