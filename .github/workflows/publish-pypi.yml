@@ -84,3 +84,58 @@ jobs:
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1
         # 默认会同时生成 PEP 740 数字证明（attestations），无需额外配置。
+
+  release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve version
+        id: ver
+        run: |
+          REF="${{ inputs.ref || github.ref_name }}"
+          VERSION="${REF#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Verify PyPI has this version
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          for i in $(seq 1 30); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://pypi.org/pypi/viseron-qqbotpy/$VERSION/json")
+            if [ "$CODE" = "200" ]; then
+              echo "PyPI has $VERSION"
+              exit 0
+            fi
+            echo "waiting for PyPI ($CODE), attempt $i"
+            sleep 10
+          done
+          echo "PyPI did not list $VERSION in time" >&2
+          exit 1
+
+      - name: Extract release notes from CHANGELOG
+        run: python scripts/release_notes.py "${{ steps.ver.outputs.version }}" --out release-notes.md
+
+      - name: Create GitHub Release (skip if exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, skipping"
+          else
+            gh release create "$TAG" --title "$TAG" --notes-file release-notes.md
+          fi

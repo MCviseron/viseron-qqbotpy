@@ -7,6 +7,18 @@
 
 ## [Unreleased]
 
+### Added
+
+- 暂无。
+
+## [0.4.7] - 2026-12-12
+
+### Added
+
+- 新增 `AgentAgent.md`：固化九步修改/发布工作流、发布纪律（补丁版直发 / 功能版需用户同意）与 npm→PyPI 适配，防止漏读文档。
+- 新增 `scripts/release_notes.py`：从 CHANGELOG.md 提取指定版本段落作为 GitHub Release 正文（CI 与本地 gh 共用）。
+- `publish-pypi.yml` 新增 `release` job：PyPI 校验通过后从 CHANGELOG 提取正文 `gh release create`（已存在则跳过）。
+
 ### Changed
 
 - `docs/04-功能指南.md` 富媒体章节新增「11.0 file_type 对照表」：1 图片 / 2 视频 / 3 语音 / 4 文件，
@@ -19,7 +31,7 @@
 ### Notes
 
 - 本轮官方零变更（变更记录最新仍是 20261127，字节级比对三个快照文件全部一致），
-  以上均为文档自检结果，无代码改动。
+  文档部分为自检结果；另按用户要求固化工作流并补齐 GitHub Release 自动化。
 
 ## [0.4.6] - 2026-12-05
 
