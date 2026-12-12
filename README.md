@@ -17,6 +17,10 @@
 - 群成员管理：群成员列表/详情、批量移除、群黑名单查询与操作（平台 2026-09-03 新增，内邀能力）
 - Markdown 素材管理：图片上传到平台并获取 qqbot-media:// 引用，一条 upload_markdown_image 搞定（平台 2026-10-21 新增）
 - 图文卡片消息（msg_type=8）与群聊 @全部成员常量 AT_EVERYONE（平台 2026-10-26 / 10-28 新增）
+- 文本标记工具：at_user()（@用户）、cmd_enter() / cmd_input()（子频道指令按钮），自动 urlencode
+- 用户信息与接收侧字段：get_user_info()（平台 2026-11-16 新增）、User.member_nickname、
+  事件模型的 message_type / ark_data / msg_elements / union_group_openid
+- 群消息撤回错误码常量 RECALL_ALREADY_GONE（平台 2026-11-27 区分「已撤回」两种场景）
 - 指令面板管理：Panel / PanelStore 用 panels/panels.json 配置并同步到平台
 - 事件模型为 dataclass，同时保留完整原始 payload（raw 字段）
 - 可选 Webhook Ed25519 签名验证
