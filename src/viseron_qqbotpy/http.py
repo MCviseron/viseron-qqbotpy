@@ -8,6 +8,7 @@ session, separates URL construction from request state, and normalises errors.
 from __future__ import annotations
 
 import asyncio
+import random
 from json.decoder import JSONDecodeError
 from typing import Any, ClassVar, Dict, Optional, Union
 
@@ -99,10 +100,20 @@ class HTTPClient:
                 timeout=timeout,
                 **kwargs,
             ) as response:
-                return await self._handle_response(response)
+                try:
+                    return await self._handle_response(response)
+                except APIError as exc:
+                    if retry < 2 and _is_retryable_error(exc.code):
+                        if exc.code == 40011027:
+                            # AccessToken invalid/expired: fetch a new one, then retry.
+                            await self._token.refresh()
+                        else:
+                            await asyncio.sleep(_retry_delay(retry))
+                        return await self.request(route, retry=retry + 1, **kwargs)
+                    raise
         except (aiohttp.ClientConnectionError, asyncio.TimeoutError) as exc:
             _log.warning("[viseron_qqbotpy] request retry %s/2 for %s: %s", retry + 1, route, exc)
-            await asyncio.sleep(min(0.5 * (2 ** retry), 2.0))
+            await asyncio.sleep(_retry_delay(retry))
             return await self.request(route, retry=retry + 1, **kwargs)
 
     async def _handle_response(self, response: ClientResponse) -> Any:
@@ -162,3 +173,22 @@ def _safe_json(text: str) -> Any:
         return json.loads(text)
     except (JSONDecodeError, ValueError):
         return text
+
+
+def _is_retryable_error(code: Optional[int]) -> bool:
+    """Whether an API err_code may be retried (platform docs 2026-12-18).
+
+    Only 50000000-59999999 (server internal error) and 40011027 (access token
+    invalid/expired) are retryable; everything else must be fixed by the
+    caller, never retried.
+    """
+    if code is None:
+        return False
+    code = int(code)
+    return 50000000 <= code <= 59999999 or code == 40011027
+
+
+def _retry_delay(retry: int) -> float:
+    """Exponential backoff with jitter: ~0.5s, 1s, 2s (capped), plus 0-25%."""
+    base = min(0.5 * (2 ** retry), 2.0)
+    return base + random.uniform(0, base * 0.25)

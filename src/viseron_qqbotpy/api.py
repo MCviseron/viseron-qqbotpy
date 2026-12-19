@@ -832,10 +832,41 @@ class BotAPI:
         return await self._post("/v2/groups/{group_id}/upload_part_finish", json=payload, group_id=group_id)
 
     async def get_group_info(self, group_openid: str) -> Any:
+        """Get group info (platform docs 2026-12-11: response adds owner_openid and
+        owner_union_openid; rate limit 30 QPS per appid)."""
         return await self._get("/v2/groups/{group_openid}/info", group_openid=group_openid)
 
     async def get_group_bot_state(self, group_openid: str) -> Any:
+        """Get the bot's state in a group (platform docs 2026-12-11: response adds
+        admin_permissions with three items: remove_member / recall_others_message /
+        at_all_members)."""
         return await self._get("/v2/groups/{group_openid}/bot_state", group_openid=group_openid)
+
+    async def get_group_announces(
+        self,
+        group_openid: str,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Any:
+        """List a group's announcements and join instructions (platform docs 2026-12-11).
+
+        Cursor-paginated.  ``limit`` defaults to 10 and is capped at 50.  The
+        response is ``{"announces": [...], "next_cursor": "..."}``; each item
+        has content / publish_time / pinned / publisher_openid /
+        publisher_name / read_count / images / type ("announcement" or
+        "instruction").  The join instruction appears only on the first page
+        and is listed first.  Rate limit 30 QPS.
+        """
+        params: Dict[str, Any] = {}
+        if cursor is not None:
+            params["cursor"] = cursor
+        if limit is not None:
+            params["limit"] = limit
+        return await self._get(
+            "/v2/groups/{group_openid}/announces",
+            params=params or None,
+            group_openid=group_openid,
+        )
 
     async def get_group_join_request_list(self, group_openid: str, cursor: Optional[str] = None, limit: int = 10) -> Any:
         return await self._get(
@@ -956,6 +987,7 @@ class BotAPI:
         message_reference: Optional[Any] = None,
         is_wakeup: Optional[bool] = None,
         card: Optional[Any] = None,
+        suggest_prompt: Optional[Any] = None,
         **fields: Any,
     ) -> Any:
         """Send a C2C (private) message.
@@ -963,6 +995,10 @@ class BotAPI:
         msg_type picks which content field takes effect: 0 text (content),
         2 markdown, 6 input-notify, 7 media, 8 card (tuwen).  ``card`` is a
         MessageCard; see post_group_message.
+
+        ``suggest_prompt`` is a list of {"text": "..."} (up to 3 items, each at
+        most 20 Chinese characters, non-empty) shown as suggested replies;
+        supported on text and markdown messages (platform docs 2026-12-18).
         """
         payload = {
             "msg_type": int(msg_type),
@@ -976,6 +1012,7 @@ class BotAPI:
             "message_reference": message_reference,
             "is_wakeup": is_wakeup,
             "card": card,
+            "suggest_prompt": suggest_prompt,
             **fields,
         }
         return await self._post("/v2/users/{openid}/messages", json=payload, openid=openid)

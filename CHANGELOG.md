@@ -11,6 +11,39 @@
 
 - 暂无。
 
+## [0.5.0] - 2026-12-19
+
+### Added
+
+- 对齐平台文档 2026-12-11 新增接口：`get_group_announces(group_openid, cursor=None, limit=None)`
+  → `GET /v2/groups/{group_openid}/announces`（群公告 + 入群须知，游标分页，limit 默认 10 最大 50，30 QPS）。
+- 类型提示新增 `GroupAnnouncement`、`GroupAnnouncementList`、`BotPermissionItem`、`SuggestPrompt`。
+- 2026-12-11 新增 4 个群事件（模型 + dispatcher 解析 + 主包导出）：
+  - `GROUP_BOT_PROACTIVE_MSG_CHANGE` → `GroupBotProactiveMsgChangeEvent`
+  - `GROUP_BOT_RECV_SCOPE_CHANGE` → `GroupBotRecvScopeChangeEvent`
+  - `GROUP_MEMBER_ROLE_CHANGE` → `GroupMemberRoleChangeEvent`
+  - `GROUP_BOT_PERMISSION_CHANGE` → `GroupBotPermissionChangeEvent`
+- 对齐平台文档 2026-12-18：`post_c2c_message(..., suggest_prompt=[...])` 支持自动建议
+  （最多 3 条、每条 ≤20 汉字、非空，仅文本/Markdown 消息）；流式消息的状态 20 末片可通过 `**fields` 携带。
+- `HTTPClient` 重试对齐官方「错误处理与重试策略」（2026-12-18）：
+  - `err_code` 50000000–59999999（服务端错误）→ 指数退避 + 随机抖动后重试；
+  - `err_code` 40011027（AccessToken 无效/过期）→ 刷新 token 后重试；
+  - 最多 3 次尝试（初始 + 2 次重试），其它错误码立即抛 `APIError` 不重试。
+- 新增 `tests/test_group_sync.py`（9 个）与 `tests/test_http_retry.py`（4 个）离线测试。
+
+### Changed
+
+- `docs/03-事件监听.md`：事件表新增 4 个新事件与字段说明；`GROUP_MSG_RECEIVE` / `GROUP_MSG_REJECT`
+  标注**已于 2026-12-18 下线**（并入 `GROUP_BOT_RECV_SCOPE_CHANGE`），SDK 保留旧解析仅为兼容。
+- `docs/04-功能指南.md`：
+  - 3.6 单聊消息补充 `suggest_prompt` 示例与限制；
+  - 10.1 群信息补充 `owner_openid` / `owner_union_openid` 与 30 QPS；
+  - 10.2 机器人群内状态补充 `admin_permissions`；
+  - 新增 10.13「查询群公告列表」；
+  - 8.11 / 8.12 频道公告标注平台已下线（SDK 保留 `create_announce` / `delete_announce` 仅为兼容）。
+- `docs/05-API参考.md` 补 `get_group_announces`、`suggest_prompt`、群信息/状态新字段；
+  `docs/02-基础能力.md` 新增「错误处理与重试策略」小节与 4 个新类型；根 README 特性同步。
+
 ## [0.4.7] - 2026-12-12
 
 ### Added

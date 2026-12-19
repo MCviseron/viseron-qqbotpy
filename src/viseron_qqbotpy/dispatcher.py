@@ -104,6 +104,30 @@ class EventDispatcher:
     def parse_group_msg_receive(self, payload: Dict[str, Any]) -> None:
         self._dispatch("group_msg_receive", models.GroupManageEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})))
 
+    def parse_group_bot_proactive_msg_change(self, payload: Dict[str, Any]) -> None:
+        self._dispatch(
+            "group_bot_proactive_msg_change",
+            models.GroupBotProactiveMsgChangeEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})),
+        )
+
+    def parse_group_bot_recv_scope_change(self, payload: Dict[str, Any]) -> None:
+        self._dispatch(
+            "group_bot_recv_scope_change",
+            models.GroupBotRecvScopeChangeEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})),
+        )
+
+    def parse_group_member_role_change(self, payload: Dict[str, Any]) -> None:
+        self._dispatch(
+            "group_member_role_change",
+            models.GroupMemberRoleChangeEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})),
+        )
+
+    def parse_group_bot_permission_change(self, payload: Dict[str, Any]) -> None:
+        self._dispatch(
+            "group_bot_permission_change",
+            models.GroupBotPermissionChangeEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})),
+        )
+
     def parse_group_member_add(self, payload: Dict[str, Any]) -> None:
         self._dispatch("group_member_add", models.GroupMemberEvent.from_payload(self.api, payload.get("id"), payload.get("d", {})))
 

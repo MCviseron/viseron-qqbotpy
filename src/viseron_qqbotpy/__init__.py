@@ -30,9 +30,13 @@ from .models import (
     Channel,
     DirectMessage,
     ForumThread,
+    GroupBotPermissionChangeEvent,
+    GroupBotProactiveMsgChangeEvent,
+    GroupBotRecvScopeChangeEvent,
     GroupJoinRequestEvent,
     GroupManageEvent,
     GroupMemberEvent,
+    GroupMemberRoleChangeEvent,
     GroupMessage,
     Guild,
     Interaction,
@@ -65,6 +69,10 @@ __all__ = [
     "GroupJoinRequestEvent",
     "GroupManageEvent",
     "GroupMemberEvent",
+    "GroupMemberRoleChangeEvent",
+    "GroupBotPermissionChangeEvent",
+    "GroupBotProactiveMsgChangeEvent",
+    "GroupBotRecvScopeChangeEvent",
     "GroupMessage",
     "GroupStore",
     "Guild",
@@ -102,4 +110,4 @@ __all__ = [
     "load_panels",
 ]
 
-__version__ = "0.4.7"
+__version__ = "0.5.0"

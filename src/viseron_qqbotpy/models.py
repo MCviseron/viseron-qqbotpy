@@ -17,9 +17,13 @@ __all__ = [
     "Channel",
     "DirectMessage",
     "ForumThread",
+    "GroupBotPermissionChangeEvent",
+    "GroupBotProactiveMsgChangeEvent",
+    "GroupBotRecvScopeChangeEvent",
     "GroupJoinRequestEvent",
     "GroupManageEvent",
     "GroupMemberEvent",
+    "GroupMemberRoleChangeEvent",
     "GroupMessage",
     "Guild",
     "Interaction",
@@ -648,6 +652,135 @@ class GroupJoinRequestEvent:
             bot=data.get("bot"),
             verify_info=data.get("verify_info"),
             auto_approved=data.get("auto_approved"),
+            event_id=event_id,
+            raw=dict(data),
+            api=api,
+        )
+
+
+@dataclass
+class GroupBotProactiveMsgChangeEvent:
+    """GROUP_BOT_PROACTIVE_MSG_CHANGE (platform docs 2026-12-11)."""
+
+    timestamp: Optional[int] = None
+    group_openid: Optional[str] = None
+    bot_openid: Optional[str] = None
+    op_member_openid: Optional[str] = None
+    allow_proactive_msg: Optional[bool] = None
+    previous_allow_proactive_msg: Optional[bool] = None
+    event_id: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict, repr=False)
+    api: Any = field(default=None, repr=False)
+
+    @classmethod
+    def from_payload(cls, api: Any, event_id: Optional[str], data: Dict[str, Any]) -> "GroupBotProactiveMsgChangeEvent":
+        data = data or {}
+        return cls(
+            timestamp=data.get("timestamp"),
+            group_openid=_str(data.get("group_openid")),
+            bot_openid=data.get("bot_openid"),
+            op_member_openid=data.get("op_member_openid"),
+            allow_proactive_msg=data.get("allow_proactive_msg"),
+            previous_allow_proactive_msg=data.get("previous_allow_proactive_msg"),
+            event_id=event_id,
+            raw=dict(data),
+            api=api,
+        )
+
+
+@dataclass
+class GroupBotRecvScopeChangeEvent:
+    """GROUP_BOT_RECV_SCOPE_CHANGE (platform docs 2026-12-11).
+
+    recv_msg_setting: all / only_mention / mention_and_context.
+    """
+
+    timestamp: Optional[int] = None
+    group_openid: Optional[str] = None
+    bot_openid: Optional[str] = None
+    op_member_openid: Optional[str] = None
+    recv_msg_setting: Optional[str] = None
+    previous_recv_msg_setting: Optional[str] = None
+    event_id: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict, repr=False)
+    api: Any = field(default=None, repr=False)
+
+    @classmethod
+    def from_payload(cls, api: Any, event_id: Optional[str], data: Dict[str, Any]) -> "GroupBotRecvScopeChangeEvent":
+        data = data or {}
+        return cls(
+            timestamp=data.get("timestamp"),
+            group_openid=_str(data.get("group_openid")),
+            bot_openid=data.get("bot_openid"),
+            op_member_openid=data.get("op_member_openid"),
+            recv_msg_setting=data.get("recv_msg_setting"),
+            previous_recv_msg_setting=data.get("previous_recv_msg_setting"),
+            event_id=event_id,
+            raw=dict(data),
+            api=api,
+        )
+
+
+@dataclass
+class GroupMemberRoleChangeEvent:
+    """GROUP_MEMBER_ROLE_CHANGE (platform docs 2026-12-11).
+
+    admin_permissions: list of {"permission": ..., "group_authorized": bool}.
+    """
+
+    timestamp: Optional[int] = None
+    group_openid: Optional[str] = None
+    member_openid: Optional[str] = None
+    op_member_openid: Optional[str] = None
+    member_role: Optional[str] = None
+    previous_member_role: Optional[str] = None
+    admin_permissions: List[Dict[str, Any]] = field(default_factory=list)
+    event_id: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict, repr=False)
+    api: Any = field(default=None, repr=False)
+
+    @classmethod
+    def from_payload(cls, api: Any, event_id: Optional[str], data: Dict[str, Any]) -> "GroupMemberRoleChangeEvent":
+        data = data or {}
+        return cls(
+            timestamp=data.get("timestamp"),
+            group_openid=_str(data.get("group_openid")),
+            member_openid=data.get("member_openid"),
+            op_member_openid=data.get("op_member_openid"),
+            member_role=data.get("member_role"),
+            previous_member_role=data.get("previous_member_role"),
+            admin_permissions=list(data.get("admin_permissions") or []),
+            event_id=event_id,
+            raw=dict(data),
+            api=api,
+        )
+
+
+@dataclass
+class GroupBotPermissionChangeEvent:
+    """GROUP_BOT_PERMISSION_CHANGE (platform docs 2026-12-11).
+
+    changes: list of {"permission": ..., "enabled": bool}.
+    """
+
+    timestamp: Optional[int] = None
+    group_openid: Optional[str] = None
+    bot_openid: Optional[str] = None
+    op_member_openid: Optional[str] = None
+    changes: List[Dict[str, Any]] = field(default_factory=list)
+    event_id: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict, repr=False)
+    api: Any = field(default=None, repr=False)
+
+    @classmethod
+    def from_payload(cls, api: Any, event_id: Optional[str], data: Dict[str, Any]) -> "GroupBotPermissionChangeEvent":
+        data = data or {}
+        return cls(
+            timestamp=data.get("timestamp"),
+            group_openid=_str(data.get("group_openid")),
+            bot_openid=data.get("bot_openid"),
+            op_member_openid=data.get("op_member_openid"),
+            changes=list(data.get("changes") or []),
             event_id=event_id,
             raw=dict(data),
             api=api,

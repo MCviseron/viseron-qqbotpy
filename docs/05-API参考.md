@@ -96,9 +96,9 @@
 
 ## 9. 单聊消息与富媒体
 
-- post_c2c_message(openid, msg_type, content, markdown, keyboard, msg_id, event_id, msg_seq, media, message_reference, is_wakeup, card, **fields)：发送单聊消息；msg_type 取值 0 文本 / 2 Markdown / 6 输入中状态 / 7 富媒体 / 8 图文卡片（内容放 card）
+- post_c2c_message(openid, msg_type, content, markdown, keyboard, msg_id, event_id, msg_seq, media, message_reference, is_wakeup, card, suggest_prompt, **fields)：发送单聊消息；msg_type 取值 0 文本 / 2 Markdown / 6 输入中状态 / 7 富媒体 / 8 图文卡片（内容放 card）；suggest_prompt 为自动建议列表（最多 3 条、每条 ≤20 汉字，仅文本/Markdown）
 - recall_c2c_message(openid, message_id)：撤回单聊消息
-- post_c2c_stream_message(openid, **fields)：流式发送单聊消息
+- post_c2c_stream_message(openid, **fields)：流式发送单聊消息；状态为 20 的末片消息可带 suggest_prompt
 - post_c2c_file(openid, file_type, url, srv_send_msg, file_name, upload_id)：单聊富媒体上传
 - post_c2c_upload_prepare(user_id, file_type, file_size, file_name, md5, sha1, md5_10m)：单聊富媒体预上传
 - post_c2c_upload_part_finish(user_id, upload_id, part_index, block_size, md5)：单聊分片上传完成
@@ -106,8 +106,9 @@
 
 ## 10. 群管理
 
-- get_group_info(group_openid)：获取群基本信息
-- get_group_bot_state(group_openid)：获取机器人群内状态
+- get_group_info(group_openid)：获取群基本信息（2026-12-11 起响应含 owner_openid / owner_union_openid，限频 30 QPS）
+- get_group_bot_state(group_openid)：获取机器人群内状态（2026-12-11 起响应含 admin_permissions）
+- get_group_announces(group_openid, cursor=None, limit=None)：查询群公告列表（公告 + 入群须知，游标分页，limit 默认 10 最大 50，30 QPS）
 - get_group_join_request_list(group_openid, cursor, limit)：拉取入群申请列表
 - approve_group_join_request(group_openid, member_openid, op, join_request_id, reject_reason, add_to_member_blacklist)：审批入群申请
 - get_group_restrict_chat_setting(group_openid)：查询群禁言状态

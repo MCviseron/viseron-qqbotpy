@@ -21,6 +21,9 @@
 - 用户信息与接收侧字段：get_user_info()（平台 2026-11-16 新增）、User.member_nickname、
   事件模型的 message_type / ark_data / msg_elements / union_group_openid
 - 群消息撤回错误码常量 RECALL_ALREADY_GONE（平台 2026-11-27 区分「已撤回」两种场景）
+- 群公告与群状态：get_group_announces()（平台 2026-12-11 新增）、owner_openid / owner_union_openid、
+  bot_state.admin_permissions；4 个新群事件（机器人主动消息开关 / 接收范围 / 成员角色 / 管理员权限变更）
+- 单聊自动建议：post_c2c_message(..., suggest_prompt=[...])（平台 2026-12-18 新增，最多 3 条）
 - 指令面板管理：Panel / PanelStore 用 panels/panels.json 配置并同步到平台
 - 事件模型为 dataclass，同时保留完整原始 payload（raw 字段）
 - 可选 Webhook Ed25519 签名验证

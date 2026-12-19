@@ -13,6 +13,7 @@ __all__ = [
     "Action",
     "Ark",
     "ArkKv",
+    "BotPermissionItem",
     "Button",
     "C2CMessagePayload",
     "ChannelPayload",
@@ -22,6 +23,8 @@ __all__ = [
     "FileInfo",
     "GuildMemberPayload",
     "GuildPayload",
+    "GroupAnnouncement",
+    "GroupAnnouncementList",
     "GroupBlacklistUser",
     "GroupMember",
     "GroupMemberBlacklist",
@@ -50,6 +53,7 @@ __all__ = [
     "Permission",
     "RenderData",
     "Row",
+    "SuggestPrompt",
     "User",
     "UserInfo",
 ]
@@ -382,3 +386,36 @@ class GroupRestrictChatSetting(TypedDict, total=False):
 
     global_rule: GroupMuteRule
     members: List[GroupMemberMuteState]
+
+
+class GroupAnnouncement(TypedDict, total=False):
+    """One item of GET /v2/groups/{group_openid}/announces (docs 2026-12-11)."""
+
+    content: str
+    publish_time: str  # RFC3339
+    pinned: bool
+    publisher_openid: str
+    publisher_name: str
+    read_count: int
+    images: List[str]
+    type: str  # announcement | instruction
+
+
+class GroupAnnouncementList(TypedDict, total=False):
+    """Response of GET /v2/groups/{group_openid}/announces."""
+
+    announces: List[GroupAnnouncement]
+    next_cursor: str
+
+
+class BotPermissionItem(TypedDict, total=False):
+    """One capability in bot_state.admin_permissions / role-change admin_permissions."""
+
+    permission: str  # remove_member | recall_others_message | at_all_members
+    group_authorized: bool
+
+
+class SuggestPrompt(TypedDict, total=False):
+    """Item of the suggest_prompt list on C2C text/markdown/stream messages."""
+
+    text: str
