@@ -576,6 +576,7 @@ class BotAPI:
         return await self._put("/interactions/{interaction_id}", json={"code": code}, interaction_id=interaction_id)
 
     async def get_schedules(self, channel_id: str, since: Optional[str] = None) -> Any:
+        """[已下线 2026-12-23] 频道日程接口已下线，仅保留以兼容旧代码。"""
         return await self._get(
             "/channels/{channel_id}/schedules",
             params={"since": since} if since else None,
@@ -583,6 +584,7 @@ class BotAPI:
         )
 
     async def get_schedule(self, channel_id: str, schedule_id: str) -> Any:
+        """[已下线 2026-12-23] 频道日程接口已下线，仅保留以兼容旧代码。"""
         return await self._get(
             "/channels/{channel_id}/schedules/{schedule_id}",
             channel_id=channel_id,
@@ -598,6 +600,7 @@ class BotAPI:
         jump_channel_id: str,
         remind_type: str,
     ) -> Any:
+        """[已下线 2026-12-23] 频道日程接口已下线，仅保留以兼容旧代码。"""
         payload = {
             "schedule": {
                 "name": name,
@@ -619,6 +622,7 @@ class BotAPI:
         jump_channel_id: str,
         remind_type: str,
     ) -> Any:
+        """[已下线 2026-12-23] 频道日程接口已下线，仅保留以兼容旧代码。"""
         payload = {
             "schedule": {
                 "name": name,
@@ -636,6 +640,7 @@ class BotAPI:
         )
 
     async def delete_schedule(self, channel_id: str, schedule_id: str) -> Any:
+        """[已下线 2026-12-23] 频道日程接口已下线，仅保留以兼容旧代码。"""
         return await self._delete(
             "/channels/{channel_id}/schedules/{schedule_id}",
             channel_id=channel_id,

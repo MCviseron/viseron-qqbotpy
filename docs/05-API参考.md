@@ -59,11 +59,11 @@
 
 ## 6. 日程、论坛、音频、公告
 
-- get_schedules(channel_id, since)：获取日程列表
-- get_schedule(channel_id, schedule_id)：获取日程详情
-- create_schedule(channel_id, name, start_timestamp, end_timestamp, jump_channel_id, remind_type)：创建日程
-- update_schedule(channel_id, schedule_id, ...)：修改日程
-- delete_schedule(channel_id, schedule_id)：删除日程
+- get_schedules(channel_id, since)：获取日程列表【已下线 2026-12-23】
+- get_schedule(channel_id, schedule_id)：获取日程详情【已下线 2026-12-23】
+- create_schedule(channel_id, name, start_timestamp, end_timestamp, jump_channel_id, remind_type)：创建日程【已下线 2026-12-23】
+- update_schedule(channel_id, schedule_id, ...)：修改日程【已下线 2026-12-23】
+- delete_schedule(channel_id, schedule_id)：删除日程【已下线 2026-12-23】
 - get_threads(channel_id)：获取帖子列表
 - get_thread_detail(channel_id, thread_id)：获取帖子详情
 - post_thread(channel_id, title, content, format)：发表帖子
