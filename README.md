@@ -55,9 +55,9 @@
     pip install "viseron-qqbotpy[ext]"
     pip install "viseron-qqbotpy[webhook]"
 
-指定版本（PyPI 上当前为 0.4.2）：
+指定版本（当前为 0.5.2，以 PyPI 页面为准）：
 
-    pip install "viseron-qqbotpy==0.4.2"
+    pip install "viseron-qqbotpy==0.5.2"
 
 从源码安装（要改代码 / 跟着 main 走时）：
 
